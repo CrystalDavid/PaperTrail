@@ -18,6 +18,7 @@
     "src",
     "openclaw.plugin.json",
     "skills",
+    "docs",
     "README.md",
     "LICENSE"
   ],
