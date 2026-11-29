@@ -18,4 +18,4 @@ openclaw gateway restart
 
 上传一篇 PDF，让 Agent「核验一个关键论断，列出引用论文、原文页码和支持程度，生成 Markdown 报告」。
 
-完整工具列表、判定含义和配置见[使用指南](docs/usage.md)。
+完整工具列表、判定含义和配置见[使用指南](docs/implement.md)。
