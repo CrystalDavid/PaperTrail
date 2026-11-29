@@ -1,8 +1,8 @@
 {
   "name": "openclaw-evidence-tracker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Scientific Evidence Chain Tracker for OpenClaw — parses research PDFs, generates ideas via LLM, traces evidence chains, and verifies citations with color-coded verdicts",
+  "description": "PaperTrail academic literature search and full-text evidence verification for OpenClaw",
   "license": "MIT",
   "author": "wxy",
   "keywords": [
@@ -15,18 +15,18 @@
     "science"
   ],
   "files": [
-    "index.ts",
+    "src",
     "openclaw.plugin.json",
     "skills",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "dependencies": {
     "@sinclair/typebox": "^0.34.47",
-    "pdf-parse": "^1.1.1",
-    "zod": "^4.4.3"
+    "pdf-parse": "^1.1.1"
   },
   "peerDependencies": {
-    "openclaw": ">=2025.0.0"
+    "openclaw": ">=2026.3.24-beta.2"
   },
   "peerDependenciesMeta": {
     "openclaw": {
@@ -35,7 +35,15 @@
   },
   "openclaw": {
     "extensions": [
-      "./index.ts"
-    ]
+      "./src/index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CrystalDavid/PaperTrail.git"
   }
 }

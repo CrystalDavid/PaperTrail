@@ -10,7 +10,7 @@ openclaw.json.*
 *_evidence.md
 media/
 memory/
-sessions/
+/sessions/
 cache/
 downloads/
 credentials/

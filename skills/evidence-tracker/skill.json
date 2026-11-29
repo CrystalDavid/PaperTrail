@@ -1,0 +1,15 @@
+{
+  "name": "evidence-tracker",
+  "version": "0.2.0",
+  "description": "Scientific Evidence Chain Tracker — analyze research PDFs, generate ideas, verify citations",
+  "tools": [
+    "start_evidence_tracking",
+    "search_literature",
+    "record_citation",
+    "verify_evidence_chain",
+    "generate_evidence_report",
+    "get_session_status",
+    "search_papers",
+    "filter_papers_by_abstract"
+  ]
+}

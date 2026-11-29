@@ -1,0 +1,59 @@
+{
+  "id": "openclaw-evidence-tracker",
+  "name": "PaperTrail",
+  "version": "0.2.0",
+  "description": "Parses research PDFs, generates novel ideas via LLM, traces evidence chains, and verifies citations with color-coded verdicts (green/yellow/red)",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "ragAcApiKey": {
+        "type": "string",
+        "description": "Legacy setting accepted for existing configurations. The current discovery providers do not use rag.ac."
+      },
+      "defaultSources": {
+        "type": "array",
+        "description": "Which paper sources to search",
+        "items": {
+          "type": "string",
+          "enum": [
+            "semantic",
+            "arxiv",
+            "pubmed"
+          ]
+        },
+        "default": [
+          "semantic",
+          "arxiv",
+          "pubmed"
+        ]
+      },
+      "maxResults": {
+        "type": "number",
+        "description": "Maximum number of results per search",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 50
+      },
+      "semanticScholarApiKey": {
+        "type": "string",
+        "description": "Optional: API key for higher rate limits on Semantic Scholar"
+      }
+    },
+    "additionalProperties": false
+  },
+  "skills": [
+    "./skills"
+  ],
+  "contracts": {
+    "tools": [
+      "start_evidence_tracking",
+      "search_literature",
+      "record_citation",
+      "verify_evidence_chain",
+      "generate_evidence_report",
+      "get_session_status",
+      "search_papers",
+      "filter_papers_by_abstract"
+    ]
+  }
+}

@@ -1,18 +1,23 @@
+---
+name: evidence-tracker
+description: Search scholarly literature, verify claims against source PDFs, and produce a citation evidence report.
+---
+
 # evidence-tracker
 
 Use this skill for research-agent evidence tracking. Discovery and verification are separate:
 
-- OpenClaw/DeepSeek generates ideas using dedicated academic discovery tools. Use `search_literature` as the primary multi-source academic search and independent academic plugins as redundant discovery paths. Do not use general web search for citable-paper discovery.
+- OpenClaw/DeepSeek generates ideas using dedicated academic discovery tools. Use `search_literature` as the primary multi-source academic search and `search_papers` for targeted discovery. Do not use general web search for citable-paper discovery.
 - The evidence-tracker independently audits every recorded claim. Search results never determine a verdict by themselves.
 
 ## Required Workflow
 
-1. Read the uploaded PDF path from the QQBot attachment message.
+1. Read the uploaded PDF path from the attachment message.
 2. Call `start_evidence_tracking` with `source_paper`, `source_pdf_path`, and `idea_title`.
    - The call must succeed and report parsed PDF pages before continuing.
-3. Discover relevant external literature using multiple English queries. Call `search_literature` and at least one independent academic-search plugin for cross-checking. Search results are candidate leads, never final evidence.
+3. Discover relevant external literature using multiple English queries. Use `search_literature` and compare the returned provider observations. Use `search_papers` for alternate queries or year limits; count distinct databases, not tool calls. Search results are candidate leads, never final evidence.
    - Reuse the returned `canonical_id`. The plugin keeps one compact `literature_registry.jsonl`, so the same paper is not counted or downloaded again when another database returns it.
-   - Identical normalized queries reuse results only inside the current evidence session. Every new `start_evidence_tracking` session performs fresh external searches, while canonical paper metadata and verified full-text files remain reusable across sessions.
+   - Identical normalized queries reuse results only inside the current evidence session. Every new `start_evidence_tracking` session performs fresh external searches, while canonical paper metadata and download locations remain reusable across sessions.
    - A missing result in a broad keyword search is not proof that a paper does not exist. Treat explicit identity lookup failures as `NOT_FOUND` and transport/rate-limit failures as `ERROR`.
 4. Generate exactly three research ideas unless the user requests otherwise.
 5. Split each idea into precise, checkable claims.
